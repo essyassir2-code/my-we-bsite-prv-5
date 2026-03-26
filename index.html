@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>𝐁𝐓𝐀𝐓𝐀 • silent builder • cyber forge</title>
+  <title>BTATA // NEOCODEX // silent builder</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -15,15 +15,15 @@
 
     body {
       min-height: 100vh;
-      background: #030101;
+      background: #010001;
       font-family: 'Inter', 'JetBrains Mono', monospace;
-      color: #f5e6e0;
+      color: #f0e6e0;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* ========= PREMIUM RED-THEMED ANIMATED BACKGROUND ========= */
-    .bg-container {
+    /* ========= CINEMATIC RED-THEMED ANIMATED BACKGROUND ========= */
+    .cinema-bg {
       position: fixed;
       top: 0;
       left: 0;
@@ -33,33 +33,33 @@
       overflow: hidden;
     }
 
-    /* deep red radial gradient base */
-    .bg-gradient {
+    .bg-radial {
       position: absolute;
       width: 100%;
       height: 100%;
-      background: radial-gradient(ellipse at 30% 40%, #1a0303 0%, #020101 80%);
+      background: radial-gradient(ellipse at 70% 50%, #1a0303 0%, #000000 100%);
     }
 
-    /* animated glowing grid */
-    .grid-overlay {
+    /* animated red energy waves */
+    .energy-waves {
       position: absolute;
       width: 100%;
       height: 100%;
-      background-image: 
-        linear-gradient(rgba(220, 40, 40, 0.15) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(220, 40, 40, 0.15) 1px, transparent 1px);
-      background-size: 50px 50px;
-      animation: gridPulse 8s ease-in-out infinite;
+      background: repeating-linear-gradient(90deg, 
+        rgba(255, 30, 30, 0.08) 0px, 
+        rgba(255, 30, 30, 0.08) 2px,
+        transparent 2px, 
+        transparent 80px);
+      animation: slideWaves 20s linear infinite;
     }
 
-    @keyframes gridPulse {
-      0%, 100% { opacity: 0.3; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(1.02); }
+    @keyframes slideWaves {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(80px); }
     }
 
-    /* floating particles (red embers) */
-    #particleCanvas {
+    /* floating red orbs (particle system) */
+    #orbCanvas {
       position: absolute;
       top: 0;
       left: 0;
@@ -70,8 +70,8 @@
       pointer-events: none;
     }
 
-    /* digital rain effect (red cyber code) */
-    #digitalRainCanvas {
+    /* digital rain with red hues */
+    #redRainCanvas {
       position: absolute;
       top: 0;
       left: 0;
@@ -80,66 +80,75 @@
       display: block;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.35;
+      opacity: 0.4;
     }
 
-    /* glitch line overlay */
-    .glitch-lines {
+    /* glitch overlay */
+    .glitch-overlay {
       position: absolute;
       width: 100%;
       height: 100%;
-      background: repeating-linear-gradient(0deg, rgba(255, 30, 30, 0.08) 0px, rgba(255, 30, 30, 0.08) 2px, transparent 2px, transparent 8px);
+      background: repeating-linear-gradient(0deg, 
+        rgba(255, 0, 0, 0.03) 0px, 
+        rgba(255, 0, 0, 0.03) 3px,
+        transparent 3px, 
+        transparent 12px);
       pointer-events: none;
       z-index: 3;
-      animation: scanMove 12s linear infinite;
+      animation: flicker 0.15s infinite;
     }
 
-    @keyframes scanMove {
-      0% { transform: translateY(-100%); }
-      100% { transform: translateY(100%); }
+    @keyframes flicker {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
     }
 
-    /* main wrapper */
-    .wrapper {
+    /* main layout - right-aligned unique positioning */
+    .main-container {
       position: relative;
       z-index: 50;
       min-height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 2rem 1.5rem;
+      justify-content: flex-end;
+      padding: 2rem 5rem 2rem 2rem;
     }
 
-    /* ========= DISCORD-STYLE PREMIUM CARD ========= */
+    /* PROFILE CARD - smaller, cleaner, right-aligned */
     .profile-card {
-      max-width: 950px;
+      max-width: 620px;
       width: 100%;
-      background: rgba(8, 3, 3, 0.7);
-      backdrop-filter: blur(18px);
-      border-radius: 2.5rem;
-      border: 1px solid rgba(255, 50, 50, 0.5);
-      box-shadow: 0 35px 65px rgba(0, 0, 0, 0.6), 0 0 45px rgba(255, 30, 30, 0.35);
-      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.4s;
+      background: rgba(8, 3, 5, 0.65);
+      backdrop-filter: blur(20px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 60, 60, 0.5);
+      box-shadow: 0 35px 65px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 40, 40, 0.4);
+      transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
       overflow: hidden;
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
 
     .profile-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 45px 80px rgba(0, 0, 0, 0.7), 0 0 65px rgba(255, 60, 60, 0.5);
-      border-color: rgba(255, 80, 80, 0.8);
+      border-color: rgba(255, 90, 90, 0.9);
+      box-shadow: 0 45px 80px rgba(0, 0, 0, 0.8), 0 0 55px rgba(255, 60, 60, 0.7);
+      transform: translateY(-5px);
     }
 
     /* banner with intense red gradient */
     .card-banner {
-      height: 140px;
-      background: linear-gradient(135deg, #b81c1c, #e34d4d, #ff1a1a, #a00f0f);
-      background-size: 200% 200%;
-      animation: bannerShift 6s ease infinite;
+      height: 110px;
+      background: linear-gradient(115deg, #a01515, #e63e3e, #ff4d4d, #c41e1e);
+      background-size: 300% 200%;
+      animation: bannerFlow 8s ease infinite;
       position: relative;
-      overflow: hidden;
     }
 
-    @keyframes bannerShift {
+    @keyframes bannerFlow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
@@ -148,45 +157,42 @@
     .card-banner::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: repeating-linear-gradient(90deg, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.3) 2px, transparent 2px, transparent 12px);
+      inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1px, transparent 1px, transparent 12px);
       pointer-events: none;
     }
 
-    /* avatar overlapping banner */
-    .avatar-container {
+    /* avatar container overlapping banner */
+    .avatar-section {
       position: relative;
-      padding: 0 2rem;
-      margin-top: -65px;
+      padding: 0 1.8rem;
+      margin-top: -55px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1.5rem;
+      gap: 1rem;
     }
 
     .avatar-wrapper {
       position: relative;
-      width: 120px;
-      height: 120px;
+      width: 105px;
+      height: 105px;
     }
 
     .avatar-frame {
-      width: 120px;
-      height: 120px;
+      width: 105px;
+      height: 105px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ff3a3a, #b00);
+      background: linear-gradient(135deg, #ff3a3a, #8a1a1a);
       padding: 3px;
-      box-shadow: 0 0 25px rgba(255, 40, 40, 0.7);
+      box-shadow: 0 0 25px rgba(255, 50, 50, 0.8);
       transition: all 0.3s;
     }
 
     .avatar-frame:hover {
-      box-shadow: 0 0 45px #ff4d4d;
-      transform: scale(1.02);
+      box-shadow: 0 0 45px #ff5555;
+      transform: scale(1.03);
     }
 
     .avatar-img {
@@ -194,305 +200,254 @@
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      background: #1e0a0a;
-      border: 2px solid #2f1212;
+      background: #1f0909;
     }
 
-    /* status indicator (pulsing red-green hybrid but green online) */
-    .online-indicator {
+    /* online status */
+    .status-dot {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      width: 24px;
-      height: 24px;
+      bottom: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
       background: #2eff6e;
       border-radius: 50%;
       border: 3px solid #1f0808;
       box-shadow: 0 0 12px #2eff6e;
-      animation: pulseGreen 1.6s infinite;
+      animation: pulseStatus 1.6s infinite;
     }
 
-    @keyframes pulseGreen {
-      0% { box-shadow: 0 0 0 0 rgba(46, 255, 110, 0.6); }
+    @keyframes pulseStatus {
+      0% { box-shadow: 0 0 0 0 rgba(46, 255, 110, 0.7); }
       70% { box-shadow: 0 0 0 10px rgba(46, 255, 110, 0); }
       100% { box-shadow: 0 0 0 0 rgba(46, 255, 110, 0); }
     }
 
-    /* speech bubble - red theme */
-    .speech-bubble {
-      background: rgba(45, 15, 15, 0.9);
+    /* status message */
+    .status-msg {
+      background: rgba(45, 15, 15, 0.85);
       backdrop-filter: blur(10px);
-      border: 1px solid #ff5555;
-      border-radius: 28px;
-      padding: 0.8rem 1.5rem;
+      border: 1px solid #ff5e5e;
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.75rem;
       font-family: 'JetBrains Mono', monospace;
-      color: #ffc5c5;
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 0 20px rgba(255, 50, 50, 0.4);
-      font-size: 0.85rem;
+      gap: 8px;
+      color: #ffb5b5;
     }
 
-    /* content area */
+    /* card content - cleaner spacing */
     .card-content {
-      padding: 1.8rem 2.2rem 2rem;
+      padding: 1.5rem 1.8rem 2rem;
     }
 
-    /* username + advanced badges */
+    /* username row */
     .username-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
       margin-bottom: 1rem;
     }
 
-    .username-area {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
     .username {
-      font-size: 2.1rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #ffb5b5, #ff4d4d);
+      background: linear-gradient(135deg, #ffb8b8, #ff5555);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      letter-spacing: -0.5px;
-      text-shadow: 0 0 8px #ff3333;
+      letter-spacing: -0.3px;
     }
 
-    .discord-tag {
-      background: rgba(255, 60, 60, 0.25);
-      padding: 5px 14px;
-      border-radius: 40px;
-      font-family: monospace;
-      font-size: 0.8rem;
-      border: 1px solid #ff6a6a;
-      color: #ffaeae;
-    }
-
-    .badge-icons {
-      display: flex;
-      gap: 8px;
-    }
-
-    .badge-icon {
-      background: rgba(180, 30, 30, 0.4);
-      border-radius: 50px;
-      padding: 5px 12px;
+    .discord-id {
+      background: rgba(255, 70, 70, 0.2);
+      padding: 4px 12px;
+      border-radius: 30px;
       font-size: 0.7rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-family: monospace;
       border: 1px solid #ff6f6f;
     }
 
-    /* leveling row */
-    .leveling-row {
-      display: inline-flex;
+    /* badges */
+    .badge-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.2rem;
+    }
+
+    .mini-badge {
+      background: rgba(180, 40, 40, 0.4);
+      border-radius: 40px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(255, 50, 50, 0.18);
-      padding: 6px 20px;
-      border-radius: 60px;
-      margin-bottom: 1.5rem;
-      border-left: 3px solid #ff4545;
+      gap: 6px;
+      border: 1px solid #ff7a7a;
     }
 
-    /* enhanced bio - deeper, more creative */
-    .bio-deep {
-      background: linear-gradient(135deg, rgba(30, 8, 8, 0.7), rgba(15, 3, 3, 0.8));
-      border-radius: 24px;
-      padding: 1.4rem 1.6rem;
-      margin-bottom: 1.8rem;
-      border: 1px solid #ff4f4f40;
+    /* NEW BIO - original, creative, hacker vibe */
+    .bio-original {
+      background: linear-gradient(135deg, rgba(30, 8, 10, 0.8), rgba(10, 3, 3, 0.9));
+      border-radius: 20px;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.4rem;
+      border-left: 4px solid #ff4d4d;
       position: relative;
-      overflow: hidden;
     }
 
-    .bio-deep::before {
-      content: '<code>';
-      font-family: monospace;
-      position: absolute;
-      top: 8px;
-      left: 16px;
-      font-size: 0.65rem;
-      color: #ff7979;
-      opacity: 0.7;
-    }
-
-    .bio-deep::after {
-      content: '</code>';
-      font-family: monospace;
-      position: absolute;
-      bottom: 8px;
-      right: 16px;
-      font-size: 0.65rem;
-      color: #ff7979;
-      opacity: 0.7;
-    }
-
-    .bio-quote {
-      font-size: 1.05rem;
-      line-height: 1.5;
-      font-style: italic;
-      color: #ffe0d4;
-      text-align: center;
+    .bio-text-main {
+      font-size: 0.95rem;
+      line-height: 1.55;
       font-weight: 400;
-      letter-spacing: 0.2px;
+      color: #ffded0;
+      font-style: normal;
     }
 
-    .bio-quote strong {
-      color: #ff7a5c;
+    .bio-text-main strong {
+      color: #ff7f5f;
       font-weight: 700;
     }
 
-    .bio-sub {
+    .bio-quote-line {
       margin-top: 12px;
-      font-size: 0.8rem;
-      text-align: center;
-      color: #c98282;
       font-family: monospace;
+      font-size: 0.7rem;
+      color: #ff9f7f;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid #ff5e5e30;
+      padding-top: 10px;
     }
 
     /* skills */
-    .skills-section h4, .game-section h4, .links-section h4 {
-      font-size: 0.75rem;
+    .skills-wrap h4, .game-wrap h4, .link-wrap h4 {
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 2.5px;
-      color: #ff8a6f;
-      margin-bottom: 14px;
+      letter-spacing: 3px;
+      color: #ff8f6f;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .skill-chips {
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill {
+      background: #2a1010cc;
+      border: 1px solid #ff5a5a;
+      padding: 5px 18px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-family: monospace;
+      transition: all 0.2s;
+    }
+
+    .skill:hover {
+      background: #ff4a4a;
+      transform: translateY(-2px);
+      box-shadow: 0 0 12px #ff6f6f;
+    }
+
+    /* game & activity */
+    .game-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 2rem;
+      margin-bottom: 1rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.8rem 1rem;
+      border-radius: 18px;
+      border: 1px solid #ff5a5a20;
     }
 
-    .skill-chip {
-      background: #281010cc;
-      border: 1px solid #ff5a5a;
-      padding: 6px 20px;
-      border-radius: 40px;
-      font-size: 0.8rem;
-      font-family: 'JetBrains Mono', monospace;
-      transition: all 0.25s;
-      cursor: default;
-    }
-
-    .skill-chip:hover {
-      background: #ff3a3a;
-      transform: translateY(-2px);
-      box-shadow: 0 0 15px #ff4f4f;
-      border-color: #ffaaaa;
-      color: #fff;
-    }
-
-    /* game + activity */
-    .game-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 24px;
-      padding: 1rem 1.2rem;
-      border: 1px solid #ff5f5f30;
-    }
-
-    .game-item {
+    .game-tag {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: #2f1212aa;
-      padding: 6px 18px;
-      border-radius: 50px;
-      font-size: 0.85rem;
+      gap: 8px;
+      font-size: 0.75rem;
     }
 
     .now-playing {
-      background: rgba(255, 50, 50, 0.2);
-      border-left: 4px solid #ff4d4d;
-      padding: 0.7rem 1.2rem;
-      border-radius: 18px;
+      background: rgba(255, 60, 60, 0.2);
+      border-left: 3px solid #ff5e5e;
+      padding: 0.5rem 1rem;
+      border-radius: 14px;
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      font-size: 0.8rem;
-      margin-top: 0.2rem;
-      width: auto;
+      font-size: 0.7rem;
+      margin-bottom: 1rem;
     }
 
-    /* my link */
-    .my-link {
+    /* link section */
+    .link-card {
       background: #1c0a0acc;
       border-radius: 50px;
-      padding: 10px 20px;
-      margin: 1rem 0 1.3rem;
+      padding: 8px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      border: 1px solid #ff6e6e;
+      gap: 10px;
+      margin: 1rem 0 1.2rem;
+      border: 1px solid #ff6f6f;
     }
 
-    .link-value {
+    .link-url {
       font-family: monospace;
-      background: #00000099;
-      padding: 6px 18px;
-      border-radius: 40px;
+      font-size: 0.75rem;
       text-decoration: none;
       color: #ffb7b7;
-      transition: 0.2s;
     }
 
-    /* buttons */
-    .action-buttons {
+    /* action buttons */
+    .button-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1rem;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
     }
 
     .btn {
-      background: rgba(30, 12, 12, 0.85);
-      backdrop-filter: blur(6px);
+      background: rgba(30, 10, 10, 0.8);
+      backdrop-filter: blur(4px);
       border: 1px solid #ff5e5e;
-      padding: 10px 26px;
+      padding: 8px 22px;
       border-radius: 50px;
       font-weight: 600;
+      font-size: 0.8rem;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       transition: all 0.25s;
       color: #ffcfcf;
       text-decoration: none;
-      font-size: 0.85rem;
       cursor: pointer;
     }
 
-    .btn-open {
-      background: linear-gradient(95deg, #c72020, #ff3a3a);
+    .btn-primary {
+      background: linear-gradient(95deg, #b81c1c, #ff4a4a);
       border: none;
       color: white;
       box-shadow: 0 0 12px #ff5555;
     }
 
-    .btn-open:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 25px #ff6f6f;
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px #ff7070;
     }
 
     .btn:hover {
@@ -501,196 +456,195 @@
       border-color: #ffa0a0;
     }
 
-    .card-footer {
-      padding: 1rem 2rem 1.5rem;
-      font-size: 0.7rem;
+    .footer-note {
+      padding: 1rem 1.8rem 1.3rem;
+      font-size: 0.65rem;
       text-align: center;
       border-top: 1px solid #ff5e5e30;
-      color: #c99797;
+      color: #bc7f7f;
     }
 
-    /* music control */
-    .music-control {
+    /* music control minimal */
+    .music-ctrl {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 25px;
+      left: 25px;
       z-index: 200;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(12px);
       border-radius: 60px;
-      padding: 8px 16px;
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       gap: 12px;
       border: 1px solid #ff5f5f;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
+      font-family: monospace;
       transition: 0.2s;
     }
 
-    .music-control i {
-      color: #ff6666;
-      font-size: 1rem;
+    @media (max-width: 880px) {
+      .main-container {
+        justify-content: center;
+        padding: 2rem;
+      }
+      .profile-card {
+        max-width: 560px;
+      }
     }
 
-    @media (max-width: 700px) {
-      .avatar-container {
-        flex-direction: column;
-        align-items: flex-start;
+    @media (max-width: 550px) {
+      .card-content {
+        padding: 1rem;
       }
       .username {
         font-size: 1.5rem;
       }
-      .card-content {
-        padding: 1.2rem;
-      }
-      .bio-quote {
-        font-size: 0.9rem;
+      .btn {
+        padding: 6px 16px;
+        font-size: 0.7rem;
       }
     }
   </style>
 </head>
 <body>
 
-<div class="bg-container">
-  <div class="bg-gradient"></div>
-  <div class="grid-overlay"></div>
-  <canvas id="digitalRainCanvas"></canvas>
-  <canvas id="particleCanvas"></canvas>
-  <div class="glitch-lines"></div>
+<div class="cinema-bg">
+  <div class="bg-radial"></div>
+  <div class="energy-waves"></div>
+  <canvas id="redRainCanvas"></canvas>
+  <canvas id="orbCanvas"></canvas>
+  <div class="glitch-overlay"></div>
 </div>
 
-<div class="wrapper">
+<div class="main-container">
   <div class="profile-card">
     <div class="card-banner"></div>
     
-    <div class="avatar-container">
+    <div class="avatar-section">
       <div class="avatar-wrapper">
         <div class="avatar-frame">
-          <img class="avatar-img" id="profileAvatar" alt="BTATA" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='redG' cx='50%25' cy='50%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23ff5a5a'/%3E%3Cstop offset='100%25' stop-color='%238a1a1a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23redG)'/%3E%3Ccircle cx='100' cy='100' r='82' fill='%23330e0e' stroke='%23ff6f6f' stroke-width='3'/%3E%3Ctext x='100' y='125' font-size='72' font-family='monospace' text-anchor='middle' fill='%23ffc2c2' font-weight='bold'%3EB%3C/text%3E%3Ctext x='100' y='160' font-size='12' text-anchor='middle' fill='%23ff9f9f'%3E// cyber //%3C/text%3E%3C/svg%3E">
+          <!-- Custom cyberpunk red avatar generated with hacker aesthetic -->
+          <img class="avatar-img" id="avatarImg" alt="BTATA cyber avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='radRed' cx='50%25' cy='50%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23ff4d4d'/%3E%3Cstop offset='100%25' stop-color='%239a1a1a'/%3E%3C/radialGradient%3E%3Cfilter id='glow'%3E%3CfeGaussianBlur stdDeviation='3' result='coloredBlur'/%3E%3CfeMerge%3E%3CfeMergeNode in='coloredBlur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23radRed)'/%3E%3Ccircle cx='100' cy='100' r='82' fill='%23220808' stroke='%23ff6f6f' stroke-width='3'/%3E%3Cpath d='M70 80 L130 80 L120 130 L80 130 Z' fill='%23ff4d4d33' stroke='%23ff6666' stroke-width='2'/%3E%3Ctext x='100' y='118' font-size='52' font-family='monospace' text-anchor='middle' fill='%23ffa0a0' font-weight='bold' filter='url(%23glow)'%3EB%3C/text%3E%3Ctext x='100' y='155' font-size='10' text-anchor='middle' fill='%23ff8c8c'%3E// 0x7F1 //%3C/text%3E%3C/svg%3E">
         </div>
-        <div class="online-indicator"></div>
+        <div class="status-dot"></div>
       </div>
-      <div class="speech-bubble">
-        <i class="fas fa-microchip"></i> “Red protocol active — system harmony”
+      <div class="status-msg">
+        <i class="fas fa-terminal"></i> SYSTEM: ONLINE // RED MATRIX v3
       </div>
     </div>
 
     <div class="card-content">
       <div class="username-row">
-        <div class="username-area">
-          <h1 class="username">! 𝐁𝐓𝐀𝐓𝐀</h1>
-          <span class="discord-tag"><i class="fas fa-id-card"></i> 1376613022562390078</span>
-          <div class="badge-icons">
-            <span class="badge-icon"><i class="fas fa-skull"></i> RED TEAM</span>
-            <span class="badge-icon"><i class="fas fa-crown"></i> BUILDER</span>
-          </div>
+        <h1 class="username">! 𝐁𝐓𝐀𝐓𝐀</h1>
+        <span class="discord-id"><i class="fas fa-hashtag"></i> 1376613022562390078</span>
+      </div>
+      <div class="badge-group">
+        <span class="mini-badge"><i class="fas fa-shield-hog"></i> NEOCODEX</span>
+        <span class="mini-badge"><i class="fas fa-crown"></i> ARCHITECT</span>
+        <span class="mini-badge"><i class="fas fa-bolt"></i> RED TIER</span>
+      </div>
+
+      <!-- NEW ORIGINAL BIO: creative, hacker/developer tone -->
+      <div class="bio-original">
+        <div class="bio-text-main">
+          <strong>› code alchemist</strong> — forging digital realities from raw entropy.  
+          I architect systems that breathe, bots that evolve, and interfaces that blur the line between human and machine.  
+          Every line is a statement; every deploy is a revolution.  
+          <strong>silence is my protocol, execution is my art.</strong>
+        </div>
+        <div class="bio-quote-line">
+          <i class="fas fa-quote-left"></i> root@btata:~#  —  no firewalls, just focus  —  no limits, just code
         </div>
       </div>
 
-      <div class="leveling-row">
-        <i class="fas fa-chart-line"></i>
-        <span>Leveling up every day</span>
-        <i class="fas fa-bullseye"></i>
-      </div>
-
-      <!-- Enhanced deep bio: creative and impactful -->
-      <div class="bio-deep">
-        <div class="bio-quote">
-          “<strong>Silent builder</strong> — architect of digital frontiers. I don’t follow rules, I rewrite the kernel.  
-          From low-level whispers to high-performance systems, my code cuts through limitations.  
-          <span style="color:#ff7a5c;">No limits. Just code. Just evolution.</span>”
-        </div>
-        <div class="bio-sub">
-          <i class="fas fa-terminal"></i> [ root@btata ] ➜  building the undefined
+      <!-- Skills -->
+      <div class="skills-wrap">
+        <h4><i class="fas fa-microchip"></i> // CORE_STACK</h4>
+        <div class="skills-list">
+          <span class="skill">JavaScript/TS</span>
+          <span class="skill">Node.js · Rust</span>
+          <span class="skill">WebGL/Three.js</span>
+          <span class="skill">Discord API</span>
+          <span class="skill">System Design</span>
         </div>
       </div>
 
-      <div class="skills-section">
-        <h4><i class="fas fa-cogs"></i> // EDGE_STACK</h4>
-        <div class="skill-chips">
-          <span class="skill-chip">JavaScript (ES2024)</span>
-          <span class="skill-chip">Node.js · Bun</span>
-          <span class="skill-chip">Web Dev · Three.js</span>
-          <span class="skill-chip">Discord Bots (Elysium)</span>
-          <span class="skill-chip">Software Arch</span>
-        </div>
-      </div>
-
-      <div class="game-section">
-        <h4><i class="fas fa-gamepad"></i> // DIGITAL_VAULT & ACTIVITY</h4>
-        <div class="game-grid">
-          <div class="game-item"><i class="fas fa-cube"></i> CyberForge</div>
-          <div class="game-item"><i class="fab fa-discord"></i> Nexus Core</div>
-          <div class="game-item"><i class="fas fa-dragon"></i> Phantom Circuit</div>
-          <div class="game-item"><i class="fas fa-microchip"></i> Red Hack Suite</div>
+      <!-- Game collection + activity -->
+      <div class="game-wrap">
+        <h4><i class="fas fa-gamepad"></i> // ACTIVE_NEXUS</h4>
+        <div class="game-row">
+          <span class="game-tag"><i class="fas fa-dice-d6"></i> Red Protocol</span>
+          <span class="game-tag"><i class="fab fa-discord"></i> Cyber Forge</span>
+          <span class="game-tag"><i class="fas fa-code"></i> Hacker's Deck</span>
         </div>
         <div class="now-playing">
-          <i class="fas fa-headphones-alt"></i> 🎵 Now streaming: “!Abderrahmane - Neon Dusk” &nbsp;&nbsp;|&nbsp; <i class="fas fa-phone-alt"></i> Dans un appel — encrypted voice channel
+          <i class="fas fa-headphones-alt"></i> 🎵 Now playing: “!Abderrahmane - Crimson Echo” &nbsp;|&nbsp; <i class="fas fa-phone-alt"></i> Dans un appel — encrypted channel
         </div>
       </div>
 
-      <div class="links-section">
+      <!-- My link -->
+      <div class="link-wrap">
         <h4><i class="fas fa-link"></i> // DARK_MIRROR</h4>
-        <div class="my-link">
-          <span class="link-label"><i class="fas fa-fingerprint"></i> My link :</span>
-          <a href="https://guna.lol/btata__eaa" target="_blank" class="link-value">https://guna.lol/btata__eaa <i class="fas fa-external-link-alt"></i></a>
+        <div class="link-card">
+          <span><i class="fas fa-globe"></i> My link :</span>
+          <a href="https://guna.lol/btata__eaa" target="_blank" class="link-url">https://guna.lol/btata__eaa <i class="fas fa-external-link-alt"></i></a>
         </div>
       </div>
 
-      <div class="action-buttons">
-        <button class="btn btn-open" id="openAppBtn"><i class="fas fa-phone-volume"></i> Ouvrir l'appel</button>
+      <!-- Buttons -->
+      <div class="button-group">
+        <button class="btn btn-primary" id="openCallBtn"><i class="fas fa-phone-volume"></i> Ouvrir l'appel</button>
         <a href="https://discord.com/users/1376613022562390078" target="_blank" class="btn"><i class="fab fa-discord"></i> Discord</a>
-        <a href="https://github.com/btata-dev" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://github.com/btata-neo" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
         <a href="https://discord.gg/Wz4FwNx7" target="_blank" class="btn"><i class="fas fa-users"></i> Server Invite</a>
       </div>
     </div>
-    <div class="card-footer">
-      <i class="fas fa-shield-hog"></i> ENCRYPTED SHELL • RUNNING SYSTEM • RED MATRIX CORE v3.1
+    <div class="footer-note">
+      <i class="fas fa-shield-alt"></i> encrypted session • silent builder • red horizon active
     </div>
   </div>
 </div>
 
-<!-- music control + ambient audio -->
-<div class="music-control" id="musicToggle">
-  <i class="fas fa-music" id="musicIcon"></i>
-  <span id="musicStatus">ambient loop</span>
+<div class="music-ctrl" id="musicToggle">
+  <i class="fas fa-soundcloud" id="musicIcon"></i>
+  <span id="musicLabel">cinematic ambient</span>
 </div>
 
 <script>
   (function() {
-    // ========= ADVANCED RED-THEMED DIGITAL RAIN =========
-    const rainCanvas = document.getElementById('digitalRainCanvas');
+    // ========= ADVANCED RED DIGITAL RAIN =========
+    const rainCanvas = document.getElementById('redRainCanvas');
     if (rainCanvas) {
       const ctx = rainCanvas.getContext('2d');
       let width, height, columns, drops = [];
-      const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789@#$%&*<>/\\{}[];:?";
+      const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789@#$%&*+=";
       
       function resizeRain() {
         width = window.innerWidth;
         height = window.innerHeight;
         rainCanvas.width = width;
         rainCanvas.height = height;
-        columns = Math.floor(width / 26);
+        columns = Math.floor(width / 28);
         drops = [];
-        for (let i = 0; i < columns; i++) drops[i] = Math.random() * -height * 0.8;
+        for (let i = 0; i < columns; i++) drops[i] = Math.random() * -height;
       }
       
       function drawRain() {
         if (!ctx) return;
-        ctx.fillStyle = "rgba(3, 0, 0, 0.045)";
+        ctx.fillStyle = "rgba(1, 0, 0, 0.05)";
         ctx.fillRect(0, 0, width, height);
-        ctx.font = "20px 'JetBrains Mono', monospace";
+        ctx.font = "22px 'JetBrains Mono', monospace";
         for (let i = 0; i < drops.length; i++) {
           const text = chars.charAt(Math.floor(Math.random() * chars.length));
-          const x = i * 26;
-          const y = drops[i] * 20;
-          const redVal = 130 + Math.sin(Date.now() * 0.002 + i) * 70;
-          ctx.fillStyle = `rgba(255, ${70 + Math.random() * 50}, ${50 + Math.random() * 40}, 0.5)`;
+          const x = i * 28;
+          const y = drops[i] * 24;
+          const redIntensity = 140 + Math.sin(Date.now() * 0.002) * 50;
+          ctx.fillStyle = `rgba(255, ${70 + Math.random() * 60}, ${40 + Math.random() * 40}, 0.55)`;
           ctx.fillText(text, x, y);
-          drops[i] += 0.65;
+          drops[i] += 0.7;
           if (y > height && Math.random() > 0.98) drops[i] = 0;
-          if (drops[i] * 20 > height && Math.random() > 0.97) drops[i] = 0;
         }
         requestAnimationFrame(drawRain);
       }
@@ -699,163 +653,160 @@
       drawRain();
     }
     
-    // ========= PARTICLE SYSTEM (red glowing orbs) =========
-    const particleCanvas = document.getElementById('particleCanvas');
-    if (particleCanvas) {
-      const pCtx = particleCanvas.getContext('2d');
-      let pWidth, pHeight;
-      let particles = [];
-      const PARTICLE_COUNT = 120;
+    // ========= ORB PARTICLE SYSTEM (floating energy) =========
+    const orbCanvas = document.getElementById('orbCanvas');
+    if (orbCanvas) {
+      const oCtx = orbCanvas.getContext('2d');
+      let oWidth, oHeight;
+      let orbs = [];
+      const ORB_COUNT = 70;
       
-      function initParticles() {
-        pWidth = window.innerWidth;
-        pHeight = window.innerHeight;
-        particleCanvas.width = pWidth;
-        particleCanvas.height = pHeight;
-        particles = [];
-        for (let i = 0; i < PARTICLE_COUNT; i++) {
-          particles.push({
-            x: Math.random() * pWidth,
-            y: Math.random() * pHeight,
-            radius: 2 + Math.random() * 4,
-            alpha: 0.3 + Math.random() * 0.5,
-            speedX: (Math.random() - 0.5) * 0.3,
-            speedY: (Math.random() - 0.5) * 0.2 + 0.1,
-            glow: 0.6
+      function initOrbs() {
+        oWidth = window.innerWidth;
+        oHeight = window.innerHeight;
+        orbCanvas.width = oWidth;
+        orbCanvas.height = oHeight;
+        orbs = [];
+        for (let i = 0; i < ORB_COUNT; i++) {
+          orbs.push({
+            x: Math.random() * oWidth,
+            y: Math.random() * oHeight,
+            radius: 2 + Math.random() * 5,
+            alpha: 0.2 + Math.random() * 0.5,
+            speedX: (Math.random() - 0.5) * 0.2,
+            speedY: (Math.random() - 0.5) * 0.15,
           });
         }
       }
       
-      function drawParticles() {
-        if (!pCtx) return;
-        pCtx.clearRect(0, 0, pWidth, pHeight);
-        for (let p of particles) {
-          pCtx.beginPath();
-          const gradient = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2);
-          gradient.addColorStop(0, `rgba(255, 70, 70, ${p.alpha * 0.9})`);
-          gradient.addColorStop(1, `rgba(180, 20, 20, 0)`);
-          pCtx.fillStyle = gradient;
-          pCtx.arc(p.x, p.y, p.radius * 1.8, 0, Math.PI * 2);
-          pCtx.fill();
+      function drawOrbs() {
+        if (!oCtx) return;
+        oCtx.clearRect(0, 0, oWidth, oHeight);
+        for (let p of orbs) {
+          const gradient = oCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2);
+          gradient.addColorStop(0, `rgba(255, 80, 80, ${p.alpha * 0.8})`);
+          gradient.addColorStop(1, `rgba(180, 30, 30, 0)`);
+          oCtx.fillStyle = gradient;
+          oCtx.beginPath();
+          oCtx.arc(p.x, p.y, p.radius * 1.6, 0, Math.PI * 2);
+          oCtx.fill();
           p.x += p.speedX;
           p.y += p.speedY;
-          if (p.x < -20) p.x = pWidth + 20;
-          if (p.x > pWidth + 20) p.x = -20;
-          if (p.y < -20) p.y = pHeight + 20;
-          if (p.y > pHeight + 20) p.y = -20;
+          if (p.x < -30) p.x = oWidth + 30;
+          if (p.x > oWidth + 30) p.x = -30;
+          if (p.y < -30) p.y = oHeight + 30;
+          if (p.y > oHeight + 30) p.y = -30;
         }
-        requestAnimationFrame(drawParticles);
+        requestAnimationFrame(drawOrbs);
       }
       
-      window.addEventListener('resize', () => {
-        initParticles();
-      });
-      initParticles();
-      drawParticles();
+      window.addEventListener('resize', () => initOrbs());
+      initOrbs();
+      drawOrbs();
     }
     
-    // ========= AMBIENT MUSIC (autoplay, calm futuristic) =========
-    let audioContext = null;
-    let isPlaying = false;
-    let oscillator = null;
-    let gainNode = null;
-    let musicEnabled = true;
+    // ========= AMBIENT MUSIC (cinematic, automatic, smooth) =========
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicNodes = [];
     
-    function initAudio() {
-      if (audioContext) return;
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      gainNode = audioContext.createGain();
-      gainNode.gain.value = 0.18;
-      gainNode.connect(audioContext.destination);
+    function initCinemaAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.2;
+      masterGain.connect(audioCtx.destination);
       
-      // create ambient drone + gentle melody (futuristic pad)
-      const now = audioContext.currentTime;
-      const osc1 = audioContext.createOscillator();
-      const osc2 = audioContext.createOscillator();
-      const gain1 = audioContext.createGain();
-      const gain2 = audioContext.createGain();
-      osc1.type = 'sine';
-      osc2.type = 'triangle';
-      osc1.frequency.value = 68.5;
-      osc2.frequency.value = 139.0;
-      gain1.gain.value = 0.08;
-      gain2.gain.value = 0.06;
-      osc1.connect(gain1);
-      osc2.connect(gain2);
-      gain1.connect(gainNode);
-      gain2.connect(gainNode);
-      osc1.start();
-      osc2.start();
-      osc1.stop(now + 99999);
-      osc2.stop(now + 99999);
+      // deep cinematic pad + subtle bass drone
+      const oscLow = audioCtx.createOscillator();
+      const oscMid = audioCtx.createOscillator();
+      const oscHigh = audioCtx.createOscillator();
+      const gainLow = audioCtx.createGain();
+      const gainMid = audioCtx.createGain();
+      const gainHigh = audioCtx.createGain();
       
-      // store for later toggle
-      window.ambientOsc1 = osc1;
-      window.ambientOsc2 = osc2;
-      window.ambientGain1 = gain1;
-      window.ambientGain2 = gain2;
+      oscLow.type = 'sine';
+      oscMid.type = 'triangle';
+      oscHigh.type = 'sine';
+      oscLow.frequency.value = 54.0;
+      oscMid.frequency.value = 138.0;
+      oscHigh.frequency.value = 277.0;
+      
+      gainLow.gain.value = 0.09;
+      gainMid.gain.value = 0.07;
+      gainHigh.gain.value = 0.05;
+      
+      oscLow.connect(gainLow);
+      oscMid.connect(gainMid);
+      oscHigh.connect(gainHigh);
+      gainLow.connect(masterGain);
+      gainMid.connect(masterGain);
+      gainHigh.connect(masterGain);
+      
+      oscLow.start();
+      oscMid.start();
+      oscHigh.start();
+      oscLow.stop(audioCtx.currentTime + 999999);
+      oscMid.stop(audioCtx.currentTime + 999999);
+      oscHigh.stop(audioCtx.currentTime + 999999);
+      
+      musicNodes = [oscLow, oscMid, oscHigh, gainLow, gainMid, gainHigh, masterGain];
+      window.ambientMaster = masterGain;
     }
     
-    function startMusic() {
-      if (!audioContext) initAudio();
-      if (audioContext && audioContext.state === 'suspended') audioContext.resume();
-      if (window.ambientOsc1 && window.ambientGain1) {
-        window.ambientGain1.gain.setValueAtTime(0.08, audioContext.currentTime);
-        window.ambientGain2.gain.setValueAtTime(0.06, audioContext.currentTime);
-      }
-      isPlaying = true;
+    function startAmbient() {
+      if (!audioCtx) initCinemaAudio();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if (window.ambientMaster) window.ambientMaster.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      isMusicPlaying = true;
       document.getElementById('musicIcon').className = 'fas fa-volume-up';
-      document.getElementById('musicStatus').innerText = 'ambient active';
+      document.getElementById('musicLabel').innerText = 'cinema mode';
     }
     
-    function stopMusic() {
-      if (window.ambientGain1) {
-        window.ambientGain1.gain.setValueAtTime(0, audioContext.currentTime);
-        window.ambientGain2.gain.setValueAtTime(0, audioContext.currentTime);
-      }
-      isPlaying = false;
-      document.getElementById('musicIcon').className = 'fas fa-music';
-      document.getElementById('musicStatus').innerText = 'ambient muted';
+    function stopAmbient() {
+      if (window.ambientMaster) window.ambientMaster.gain.setValueAtTime(0, audioCtx.currentTime);
+      isMusicPlaying = false;
+      document.getElementById('musicIcon').className = 'fas fa-soundcloud';
+      document.getElementById('musicLabel').innerText = 'ambient off';
     }
     
-    const toggleBtn = document.getElementById('musicToggle');
-    toggleBtn.addEventListener('click', () => {
-      if (!audioContext) {
-        initAudio();
-        startMusic();
-      } else if (isPlaying) {
-        stopMusic();
+    const musicBtn = document.getElementById('musicToggle');
+    musicBtn.addEventListener('click', () => {
+      if (!audioCtx) {
+        initCinemaAudio();
+        startAmbient();
+      } else if (isMusicPlaying) {
+        stopAmbient();
       } else {
-        startMusic();
+        startAmbient();
       }
     });
     
-    // autoplay after first user interaction (browser policy)
-    document.body.addEventListener('click', function initOnClick() {
-      if (!audioContext) {
-        initAudio();
-        startMusic();
-      } else if (audioContext.state === 'suspended') {
-        audioContext.resume();
-        if (window.ambientGain1 && window.ambientGain1.gain.value === 0) startMusic();
-      }
-    }, { once: true });
+    // Autoplay after any user interaction (cinematic entrance)
+    const startMusicOnInteraction = () => {
+      if (!audioCtx) initCinemaAudio();
+      if (audioCtx && !isMusicPlaying) startAmbient();
+      document.removeEventListener('click', startMusicOnInteraction);
+      document.removeEventListener('keydown', startMusicOnInteraction);
+    };
+    document.addEventListener('click', startMusicOnInteraction);
+    document.addEventListener('keydown', startMusicOnInteraction);
     
-    // open app button with immersive effect
-    const openBtn = document.getElementById('openAppBtn');
+    // open call button with cinematic toast
+    const openBtn = document.getElementById('openCallBtn');
     if (openBtn) {
       openBtn.addEventListener('click', () => {
-        openBtn.style.transform = 'scale(0.95)';
+        openBtn.style.transform = 'scale(0.96)';
         setTimeout(() => openBtn.style.transform = '', 200);
         const toast = document.createElement('div');
-        toast.innerText = '🔴 Secure channel opened • Neural link established';
-        toast.style.cssText = `position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#ff2a2add;backdrop-filter:blur(20px);color:#fff;padding:12px 28px;border-radius:60px;font-family:monospace;z-index:9999;border:1px solid #ff6f6f;font-size:0.85rem;`;
+        toast.innerText = '⚡ SECURE LINK ESTABLISHED • OPENING CALL INTERFACE';
+        toast.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#ff2a2add;backdrop-filter:blur(24px);color:#fff;padding:10px 28px;border-radius:60px;font-family:monospace;z-index:9999;border:1px solid #ff8a8a;font-size:0.8rem;';
         document.body.appendChild(toast);
-        setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 500); }, 2000);
+        setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 500); }, 2200);
       });
     }
     
-    console.log("%c🔥 !𝐁𝐓𝐀𝐓𝐀 // RED MATRIX ACTIVE // SILENT BUILDER MODE 🔥", "color:#ff5555; font-size:16px; font-family:monospace; font-weight:bold");
+    console.log("%c🔥 !𝐁𝐓𝐀𝐓𝐀 // RED CINEMA MODE // SILENT BUILDER EDITION 🔥", "color:#ff5555; font-size:15px; font-family:monospace");
   })();
 </script>
 </body>
